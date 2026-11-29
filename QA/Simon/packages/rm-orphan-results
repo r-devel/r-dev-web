@@ -1,46 +1,44 @@
 #!/bin/sh
 #
 #  Moves ../results/ver/pkg.* to ../orphans/ver if source for pkg doesn't exist
-#  Versions to check come from "vers", target is tiger-universal (darwin8) or leaoprd-universal (otherwise)
+#  Versions to check come from "vers", target is $biname (from common)
 #
-#  OSCODE (tiger,leopard,..), VERS (list of versions) or SRC (location of sources)
+#  TARGET, VERS (list of versions) or SRC (location of sources)
 #  can be specified manually if necessary
 
 ROOT=/Volumes/Builds/packages
 
 # determine defaults
 DEF_VERS=`sed 's/:.*//' $ROOT/vers`
-maj=`uname -r|sed 's:\..*::'`
 . $ROOT/common
-DEF_OSCODE=$oscode
-subtype='universal'
-
-if [ "$oscode" = snowleopard ]; then subtype=x86_64; fi
-if [ "$oscode" = mavericks ]; then subtype=x86_64; fi
-if [ "$oscode" = big-sur ]; then subtype=`uname -m`; fi
-
-: ${OSCODE="$DEF_OSCODE"}
+: ${TARGET="$biname"}
 : ${VERS="$DEF_VERS"}
 : ${SRC="$ROOT/CRAN/src/contrib"}
+
+## list the sources only once
+pkgs=`mktemp` || exit 1
+ls "$SRC" | sed -n 's/_.*//p' > "$pkgs"
 
 wd=`pwd`
 
 for ver in $VERS; do
-    LOC=$ROOT/$OSCODE-$subtype/results/$ver
+    LOC=$ROOT/$TARGET/results/$ver
     if [ -e "$LOC" ]; then
 	echo "Checking $LOC vs $SRC"
 	cd "$LOC"
 	ORPH=`echo "${LOC}"|sed 's:/results/:/orphan/:'`
 	mkdir -p "$ORPH"
 	for i in `ls -d *.tar|sed -e 's:.*/::' -e 's:.tar$::'|sort|uniq`; do
-	    if ls $SRC/${i}_* >/dev/null 2>/dev/null; then
+	    if grep -qxF "$i" "$pkgs"; then
 		echo "OK  $i" > /dev/null
 	    else
 		echo "*** $i"
-		mv "$LOC/$i."* "$ORPH"
+		## use explicit names, "$i.*" would also match packages named $i.something
+		mv `ls -d $i.Rcheck $i.chkinfo $i.ck $i.err $i.info $i.install $i.out $i.sier $i.srci $i.tar 2>/dev/null` "$ORPH"
 	    fi
 	done
     fi
 done
 
 cd "$wd"
+rm -f "$pkgs"
