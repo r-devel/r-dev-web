@@ -5,7 +5,7 @@ known <- c(known, readLines("~/R/packages/known", warn = FALSE))
 known <- known[nzchar(known)]
 known <- grep("^#", known, invert = TRUE, value = TRUE)
 known <- sub("#.*", "", known)
-known <- sub(" *$*", "", known)
+known <- sub(" *$", "", known)
 known <- paste0("/Users/ripley/R/packages/tests-devel/", known, ".out")
 files <- setdiff(files, known)
 for (f in known) {
