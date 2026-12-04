@@ -1,4 +1,4 @@
-RDEV=Rdev
+RDEV=~/R/donttest/bin/R
 R_OPTS=--check-subdirs=yes-maybe
 RLIBS=~/R/test-dev:~/R/test-BioCdata
 
@@ -28,7 +28,7 @@ check: $(OUTS)
 
 backup:
 	@mkdir -p ../KEEP/tests-donttest-keep
-	@cp -pr Makefile PkgDiff  RunScript unpack.R *.out *.log ../KEEP/tests-donttest-keep
+	@cp -pr Makefile PkgDiff  RunScript unpack.R *.out ../KEEP/tests-donttest-keep
 
 summary:
 	@~/R/R-devel/bin/Rscript summary.R
