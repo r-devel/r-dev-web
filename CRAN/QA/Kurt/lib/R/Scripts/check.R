@@ -3,7 +3,7 @@ check_log_URL <- "https://www.R-project.org/nosvn/R.check/"
 ## r_patched_is_prelease <- TRUE
 ## r_p_o_p <- if(r_patched_is_prelease) "r-prerel" else "r-patched"
 
-GCC_16_compilers_KH <- "GCC 16.2.0 (Debian 16.2.0-4)"
+GCC_16_compilers_KH <- "GCC 16.2.0 (Debian 16.2.0-5)"
 GCC_15_compilers_KH <- "GCC 15.3.0 (Debian 15.3.0-5)"
 
 ## Adjust as needed, in particular for prerelease stages.
@@ -20,7 +20,7 @@ check_flavors_db <- local({
                "r-devel", "Linux", "x86_64", "(Debian Clang)",
                "Debian GNU/Linux testing",
                "2x 8-core Intel(R) Xeon(R) CPU E5-2690 0 @ 2.90GHz",
-               "clang/flang version 23.1.5",
+               "clang/flang version 23.1.6",
                "C.UTF-8",
                NA_character_
                ),
@@ -35,7 +35,8 @@ check_flavors_db <- local({
              c("r-devel-linux-x86_64-fedora-clang",
                "r-devel", "Linux", "x86_64", "(Fedora Clang)",
                "Fedora 44",
-               "2x 14-core Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.90GHz",
+               ## "2x 14-core Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.90GHz",
+               "48-core AMD EPYC 9455 @ 3.15GHz",
                "clang/flang version 23.1.0",
                "en_GB.UTF-8",
                "https://www.stats.ox.ac.uk/pub/bdr/Rconfig/r-devel-linux-x86_64-fedora-clang"
@@ -43,7 +44,8 @@ check_flavors_db <- local({
              c("r-devel-linux-x86_64-fedora-gcc",
                "r-devel", "Linux", "x86_64", "(Fedora GCC)",
                "Fedora 44",
-               "2x 14-core Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.90GHz",
+               ## "2x 14-core Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.90GHz",
+               "48-core AMD EPYC 9455 @ 3.15GHz",
                "GCC 16.2.1",
                "en_GB.UTF-8",
                "https://www.stats.ox.ac.uk/pub/bdr/Rconfig/r-devel-linux-x86_64-fedora-gcc"),
@@ -262,6 +264,9 @@ check_issue_kinds_db <- local({
              c("valgrind",
                "Tests of memory access errors using valgrind",
                "https://www.stats.ox.ac.uk/pub/bdr/memtests/README.txt"),
+             c("valgrindExtra",
+               "Non-memory-access errors when checking with valgrind",
+               "https://www.stats.ox.ac.uk/pub/bdr/memtests/valgrindExtra/README.txt"),
              c("0len",
                "Tests for zero-length access segfaults",
                "https://www.stats.ox.ac.uk/pub/bdr/0len/README.txt"),

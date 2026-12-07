@@ -102,7 +102,7 @@ set_check_args RMark			"--install=fake"
 set_check_args ROracle			"--install=fake"
 ## Packages ROracleUI ora depend on ROracle.
 set_check_args ROracleUI		"--install=fake"	# Archived
-set_check_args ora			"--install=fake"
+set_check_args ora			"--install=fake"	# Archived
 ## Packages Rcplex cplexAPI require the CPLEX solvers.
 set_check_args Rcplex			"--install=fake"
 set_check_args cplexAPI			"--install=fake"	# Archived
@@ -119,7 +119,7 @@ set_check_args WideLM			"--install=fake"	# Archived
 set_check_args cudaBayesreg		"--install=fake"	# Archived
 set_check_args gmatrix			"--install=fake"	# Archived
 set_check_args gpda			"--install=fake"	# Archived
-set_check_args gputools			"--install=fake"	# Archived
+set_check_args gputools			"--install=fake"
 set_check_args iFes			"--install=fake"	# Archived
 set_check_args kmcudaR			"--install=fake"	# Archived
 set_check_args magma			"--install=fake"	# Archived
@@ -169,7 +169,7 @@ set_check_args caretNWS			"${no_run_time_checks_args}"	# Archived
 ## Package rpvm might call PVM.
 set_check_args rpvm			"${no_run_time_checks_args}"	# Archived
 ## Package npRmpi requires special MPI conditions.
-set_check_args npRmpi			"${no_run_time_checks_args}"	# Archived
+set_check_args npRmpi			"${no_run_time_checks_args}"
 ## Package nbconvertR requires ipython (>= 3.0), but as of 2015-07-10
 ## Debian testing only has ipython 2.3.0.
 ## Re-activated 2018-09-25.
@@ -196,7 +196,7 @@ set_check_args bayesCL			"${no_run_time_checks_args}"	# Archived
 ## Package IRATER needs ADMB <http://admb-project.org>.
 set_check_args IRATER			"${no_run_time_checks_args}"	# Archived
 ## Package localsolver needs localsolver.
-set_check_args localsolver		"${no_run_time_checks_args}"
+set_check_args localsolver		"${no_run_time_checks_args}"	# Archived
 
 ## Packages which (may) cause trouble when running their code as part of
 ## R CMD check.
@@ -292,7 +292,7 @@ set_check_args TSdata			"--no-vignettes"		# Archived
 ## As of 2019-03, package bazar keeps leaving an rscala process behind
 ## which blocks the umount of the read-only user library, and hence
 ## trashes subsequent check runs. 
-set_check_args bazar			"${no_run_time_checks_args}"
+set_check_args bazar			"${no_run_time_checks_args}"	# Archived
 
 ## Package beanplot keeps leaving a pdf viewer behind.
 ## Re-activated 2010-11-03.
@@ -661,9 +661,9 @@ set_check_args Bclim			"--no-vignettes"	# Archived
 ## set_check_args GLIDE			"--no-vignettes"
 set_check_args GPareto			"--no-vignettes"
 ## set_check_args GSM			"--no-tests"
-set_check_args GiANT			"--no-vignettes"	# Archived
+set_check_args GiANT			"--no-vignettes"
 set_check_args HTLR			"--no-vignettes"
-set_check_args HTSSIP			"--no-vignettes"
+set_check_args HTSSIP			"--no-vignettes"	# Archived
 ## set_check_args MSIseq		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args ModelMap		"--no-vignettes"
@@ -683,8 +683,8 @@ set_check_args TropFishR		"--no-vignettes"
 ## set_check_args VSE			"--no-vignettes"
 set_check_args abn			"--no-tests"
 set_check_args amen			"--no-vignettes"
-set_check_args aptg			"--no-vignettes"	# Archived
-set_check_args bark			"--no-examples"		# Archived
+set_check_args aptg			"--no-vignettes"
+set_check_args bark			"--no-examples"
 ## Re-activated 2021-10-18:
 ##   set_check_args colorednoise	"--no-vignettes"
 ## Re-activated 2021-10-18:
@@ -724,7 +724,7 @@ set_check_args mcemGLM			"--no-vignettes"
 ## set_check_args mediation		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args micEconCES		"--no-vignettes"
-set_check_args misreport		"--no-vignettes"
+set_check_args misreport		"--no-vignettes"	# Archived
 ## Re-activated 2021-10-18:
 ##   set_check_args morse		"--no-vignettes"
 set_check_args mrdrc			"--no-tests"		# Archived

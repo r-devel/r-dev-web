@@ -28,6 +28,7 @@ check_results_mail_recipients="Kurt.Hornik@R-project.org"
 ##     ;;
 ## esac
 check_results_files="summary.csv timings.csv details.csv"
+export REPLYTO=Kurt.Hornik@R-project.org
 
 ## Compilers to use.
 ## Use configure defaults (gcc/g++/gfortran).
@@ -297,11 +298,8 @@ cd ${check_flavor}
 ## But perhaps better to abort and investigate ...?
 if test -f check.pid; then
   echo "Old check process still running ... aborting." | \
-  env from=Kurt.Hornik@wu.ac.at replyto=Kurt.Hornik@R-project.org \
-      REPLYTO=Kurt.Hornik@R-project.org \
     mail -s "[CRAN-check-ng] ${check_flavor}/`hostname` FAILURE" \
-    -r Kurt.Hornik@wu.ac.at \
-    Kurt.Hornik@R-project.org
+      Kurt.Hornik@R-project.org
   exit 1
 fi
 
@@ -349,11 +347,8 @@ export _CHECK_CRAN_REGULAR_LIBRARY_DIR_="${check_dir}/${check_flavor}/Work/build
 if (mount | grep -Fq "${check_flavor}/Work/build/Packages") ; then
   umount "${_CHECK_CRAN_REGULAR_LIBRARY_DIR_}" || \
   { (echo "Cannot umount read-only library dir ... aborting." | \
-       env from=Kurt.Hornik@wu.ac.at replyto=Kurt.Hornik@R-project.org \
-	   REPLYTO=Kurt.Hornik@R-project.org \
-         mail -s "[CRAN-check-ng] ${check_flavor}/`hostname` FAILURE" \
-         -r Kurt.Hornik@wu.ac.at \
-	 Kurt.Hornik@R-project.org) && \
+       mail -s "[CRAN-check-ng] ${check_flavor}/`hostname` FAILURE" \
+         Kurt.Hornik@R-project.org) && \
     lsof "${_CHECK_CRAN_REGULAR_LIBRARY_DIR_}" && \
     do_cleanup_and_exit 1 ;
   }
@@ -490,10 +485,7 @@ if test -f "summary.csv.diff"; then
   echo "source(\"${R_scripts_dir}/check.R\"); \
         write_check_summary_diffs_to_con(\".\", \"summary.csv.diff\")" | \
     ${R_exe} --vanilla --slave
-  env from=Kurt.Hornik@wu.ac.at replyto=Kurt.Hornik@R-project.org \
-      REPLYTO=Kurt.Hornik@R-project.org \
-    mail -s "[CRAN-check-ng] ${check_flavor}/`hostname` summary.csv changes on `date '+%FT%T%z'`" \
-    -r Kurt.Hornik@wu.ac.at \
+  mail -s "[CRAN-check-ng] ${check_flavor}/`hostname` summary.csv changes on `date '+%FT%T%z'`" \
     ${check_results_mail_recipients} < "summary.csv.diff"
   rm -f "summary.csv.diff"
 fi
@@ -507,20 +499,14 @@ if test -f "details.csv.diff"; then
         flavor <- check_flavors_map[\"${check_flavor}\"]; \
         write_check_details_diffs_to_con(\".\", \"details.csv.diff\", flavor)" | \
     ${R_exe} --vanilla --slave
-  env from=Kurt.Hornik@wu.ac.at replyto=Kurt.Hornik@R-project.org \
-      REPLYTO=Kurt.Hornik@R-project.org \
-    mail -s "[CRAN-check-ng] ${check_flavor}/`hostname` details.csv changes on `date '+%FT%T%z'`" \
-    -r Kurt.Hornik@wu.ac.at \
+  mail -s "[CRAN-check-ng] ${check_flavor}/`hostname` details.csv changes on `date '+%FT%T%z'`" \
     ${check_results_mail_recipients} < "details.csv.diff"
   rm -f "details.csv.diff"
   echo "source(\"${R_scripts_dir}/check.R\"); \
         write_check_details_for_new_problems_to_con(\".\", \"details.txt\")" | \
     ${R_exe} --vanilla --slave
   test -s "details.txt" && \
-    env from=Kurt.Hornik@wu.ac.at replyto=Kurt.Hornik@R-project.org \
-	REPLYTO=Kurt.Hornik@R-project.org \
-      mail -s "[CRAN-check-ng] ${check_flavor}/`hostname` new problems on `date '+%FT%T%z'`" \
-      -r Kurt.Hornik@wu.ac.at \
+    mail -s "[CRAN-check-ng] ${check_flavor}/`hostname` new problems on `date '+%FT%T%z'`" \
       ${check_results_mail_recipients} < "details.txt"
   rm -f "details.txt"
 fi
