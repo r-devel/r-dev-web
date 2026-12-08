@@ -655,14 +655,17 @@ case ${FQDN} in
 esac
 
 ## Packages for which some run-time checks take too long ...
-set_check_args BASS			"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [0s/0s]):
+##   set_check_args BASS		"--no-vignettes"
 ## set_check_args BB			"--no-vignettes"
 set_check_args Bclim			"--no-vignettes"	# Archived
 ## set_check_args GLIDE			"--no-vignettes"
-set_check_args GPareto			"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [265s/268s]):
+##   set_check_args GPareto		"--no-vignettes"
 ## set_check_args GSM			"--no-tests"
-set_check_args GiANT			"--no-vignettes"
-set_check_args HTLR			"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [3s/3s]):
+##   set_check_args GiANT		"--no-vignettes"
+set_check_args HTLR			"--no-vignettes"	# [1237s/189s]
 set_check_args HTSSIP			"--no-vignettes"	# Archived
 ## set_check_args MSIseq		"--no-vignettes"
 ## Re-activated 2021-10-18:
@@ -670,7 +673,8 @@ set_check_args HTSSIP			"--no-vignettes"	# Archived
 ## set_check_args NITPicker		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args NNS			"--no-vignettes"
-set_check_args NetworkChange		"--no-vignettes"
+## Re-activated 2026-12-07 (no vignettes):
+##   set_check_args NetworkChange	"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args PowerTOST		"--no-vignettes"
 set_check_args RBrownie			"--no-vignettes"	# Archived
@@ -679,47 +683,56 @@ set_check_args RSuite			"--no-vignettes"	# Archived
 ## set_check_args SensMixed		"--no-tests"
 ## set_check_args TBSSurvival		"--no-tests"
 set_check_args TrajDataMining		"--no-tests"		# Archived
-set_check_args TropFishR		"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [226s/235s]):
+##   set_check_args TropFishR		"--no-vignettes"
 ## set_check_args VSE			"--no-vignettes"
-set_check_args abn			"--no-tests"
-set_check_args amen			"--no-vignettes"
-set_check_args aptg			"--no-vignettes"
-set_check_args bark			"--no-examples"
+set_check_args abn			"--no-tests"		# [788s/563s]
+set_check_args amen			"--no-vignettes"	# [11m/11m]
+## Re-activated 2026-12-07 (gimli3 [2s/2s]):
+##   set_check_args aptg		"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [123s/124s]):
+##   set_check_args bark		"--no-examples"
 ## Re-activated 2021-10-18:
 ##   set_check_args colorednoise	"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args comorbidity		"--no-tests"
-set_check_args crmPack			"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [21s/21s]):
+##   set_check_args crmPack		"--no-vignettes"
 set_check_args ctmm			"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args ctsem		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args dismo		"--no-vignettes"
-set_check_args ergm			"--no-vignettes"
-set_check_args excluder			"--no-tests"
+## Re-activated 2026-12-07 (gimli3 [22s/22s]):
+##   set_check_args ergm		"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [39s/40s]):
+##   set_check_args excluder		"--no-tests"
 ## Re-activated 2021-10-18:
 ##   set_check_args expss		"--no-tests"
 ## set_check_args fCopulae		"--no-tests"
 set_check_args fmlogcondens		"--no-vignettes"	# Archived
-set_check_args fxregime			"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [268s/275s]):
+##   set_check_args fxregime		"--no-vignettes"
 set_check_args glmmsr			"--no-vignettes"	# Archived
 ## Re-activated 2021-10-18:
 ##   set_check_args gtfs2gps		"--no-tests"
 ## set_check_args heemod		"--no-tests"
-set_check_args hetGP			"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [246s/253s]):
+##   set_check_args hetGP		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args httk		"--no-vignettes"
 ## set_check_args hydrolinks		"--no-vignettes"
 set_check_args iSubpathwayMiner		"--no-vignettes"	# Archived
 ## set_check_args icosa			"--no-vignettes"
-set_check_args ifaTools			"--no-tests --no-vignettes"
-set_check_args ivmte			"--no-vignettes"
-set_check_args joineRML			"--no-tests"
+## Re-activated 2026-12-07 (gimli3 [102s/106s]):
+##   set_check_args ifaTools		"--no-tests --no-vignettes"
+set_check_args ivmte			"--no-vignettes"	# [10m/11m]
+set_check_args joineRML			"--no-tests"		# [156s/142s]
 ## Re-activated 2022-08-15:
 ##   set_check_args knockoff		"--no-vignettes"
 set_check_args laGP			"--no-vignettes"
-set_check_args lolog			"--no-vignettes"
-set_check_args mazeinda			"--no-vignettes"
+set_check_args lolog			"--no-vignettes"	# [504s/505s]
+set_check_args mazeinda			"--no-vignettes"	# [327s/335s]
 set_check_args mcemGLM			"--no-vignettes"
 ## set_check_args mediation		"--no-vignettes"
 ## Re-activated 2021-10-18:
@@ -728,8 +741,10 @@ set_check_args misreport		"--no-vignettes"	# Archived
 ## Re-activated 2021-10-18:
 ##   set_check_args morse		"--no-vignettes"
 set_check_args mrdrc			"--no-tests"		# Archived
-set_check_args onemap			"--no-vignettes"
-set_check_args optimall			"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [15s/18s]):
+##   set_check_args onemap		"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [15s/15s]):
+##   set_check_args optimall		"--no-vignettes"
 ## set_check_args ordinalgmifs		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args patentsview		"--no-vignettes"
@@ -738,24 +753,30 @@ set_check_args phylosim			"--no-vignettes"	# Archived
 ## Re-activated 2021-10-18:
 ##   set_check_args pmc			"--no-vignettes"
 ## set_check_args portfolioSim		"--no-vignettes"
-set_check_args psychomix		"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [148s/152s]):
+##   set_check_args psychomix		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args segclust2d		"--no-vignettes"
-set_check_args segmentr			"--no-vignettes"
-set_check_args simulator		"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [226s/233s]):
+##   set_check_args segmentr		"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [132s/231s]):
+##   set_check_args simulator		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args smooth		"--no-vignettes"
-set_check_args sommer			"--no-vignettes"
-set_check_args sperrorest		"--no-vignettes"
+set_check_args sommer			"--no-vignettes"	# [458s/45s]
+## Re-activated 2026-12-07 (gimli3 [170s/124s]):
+##   set_check_args sperrorest		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args spikeSlabGAM	"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args spsurvey		"--no-vignettes"
-set_check_args stapler			"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [166s/166s]):
+##   set_check_args stapler		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args steps		"--no-tests"
 ## set_check_args superml		"--no-vignettes"
-set_check_args survPen			"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [131s/138s]):
+##   set_check_args survPen		"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args tergm		"--no-vignettes"
 ## Re-activated 2021-10-18:
@@ -763,7 +784,8 @@ set_check_args survPen			"--no-vignettes"
 set_check_args tgp			"--no-vignettes"
 ## Re-activated 2021-10-18:
 ##   set_check_args tvReg		"--no-vignettes"
-set_check_args twang			"--no-vignettes"
+## Re-activated 2026-12-07 (gimli3 [37s/37s]):
+##   set_check_args twang		"--no-vignettes"
 set_check_args xtractomatic		"--no-vignettes"	# Archived
 ## set_check_args PerformanceAnalytics	"--no-examples --no-vignettes"
 ## set_check_args Rcgmin		"--no-tests"
