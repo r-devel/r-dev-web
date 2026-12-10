@@ -22,7 +22,7 @@ noupdate <- character()
 foo <- setdiff(foo, noupdate)
 
 #chooseBioCmirror(ind=4, local = TRUE)
-options(BioC_mirror = "https://bioconductor.statistik.tu-dortmund.de")
+#options(BioC_mirror = "https://bioconductor.statistik.tu-dortmund.de")
 chooseBioCmirror(ind=1)
 
 setRepositories(ind = 1:4)

@@ -40,6 +40,7 @@ rmBayes-VARS = MAKE=make MAKEFLAGS=
 rts2-VARS = MAKE=make MAKEFLAGS=
 ruimtehol-VARS = MAKE=make MAKEFLAGS=
 rxode2ll-VARS = MAKE=make MAKEFLAGS=
+s2-VARS = MAKE=make MAKEFLAGS=
 simmer-VARS = MAKE=make MAKEFLAGS=
 spNetwork-VARS = MAKE=make MAKEFLAGS=
 volesti-VARS = MAKE=make MAKEFLAGS=
