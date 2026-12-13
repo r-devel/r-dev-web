@@ -1,5 +1,5 @@
 Check results using R-devel on an arm64 Mac running macOS 27.2.1
-'Golden Gate' with Xcode/CLT 27.3 beta 2 (hence Apple clang 21) and the
+'Golden Gate' with Xcode/CLT 27.3 RC (hence Apple clang 21) and the
 build of gfortran (a fork of 14.2) from
 https://github.com/R-macos/gcc-14-branch/releases
 
@@ -68,6 +68,17 @@ can be installed from
 https://www.iodbc.org/dataspace/doc/iodbc/wiki/iodbcWiki/Downloads
 
 Or unixODBC could be used (available as a recipe).
+
+Note the version specification in
+
+CC="clang -mmacos-version-min=26"
+FC="/opt/gfortran/bin/gfortran -mmacosx-version-min=26"
+CXX="clang++ -mmacos-version-min=26"
+
+R CMD INSTALL will link with one of these (unless perhaps the package
+has a src/Makefile).  So if you do not use the macros in etc/Makefile
+to compile your code (and Rust users often do not), you need to ensure
+the minimum version is set when compiling.
 
 pandoc is their binary arm64 Mac build, currently 3.14 (and updated often).
 

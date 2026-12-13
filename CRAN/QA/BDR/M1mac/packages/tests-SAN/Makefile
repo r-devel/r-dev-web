@@ -18,7 +18,8 @@ sparsegl-VARS = MAKE=make MAKEFLAGS=
 	@echo ... $* done
 
 all:
-	@make backup unpack
+	-@make backup
+	@make  unpack
 	@RunScript 4
 
 check: $(OUTS)

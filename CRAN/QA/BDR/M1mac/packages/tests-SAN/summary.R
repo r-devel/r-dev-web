@@ -3,19 +3,21 @@ dirs <- dir(pattern = "[.]Rcheck$", include.dirs = TRUE)
 
 for(d in dirs) {
     base <- sub("[.]Rcheck$", "", d)
-    if(base %in% c("jqr", "RcppSimdJson", "PSPManalysis", "uuid", "zarr", "ggRandomForests")) next
+    ## zarr has many unreadable files, next two have "AddressSanitizer"
+    if(base %in% c("zarr", "PSPManalysis", "ggRandomForests", "parallelpam")) next
     old <- getwd(); setwd(d)
     patt <-"(00check.log|00install.out|[.]Ex.Rout$|build_vignettes.log|tests)"
     files <-list.files(full.names  = TRUE, recursive =  TRUE, no. = TRUE)
     files <- sub("^[.]/", "", files)
     keep <- character()
     for (f in files) {
-        l <- try(readLines(f, warn = FALSE))
-        if(inherits(l, "try-erroe")) {
+        l <- try(readLines(f, warn = FALSE), silent = TRUE)
+        if(inherits(l, "try-error")) {
             message("skipping ", f)
             next
         }
         l <- grep("(AddressSanitizer:|runtime error:)", l, value = TRUE, useBytes = TRUE)
+        l <- l[!grepl(" *#", l, useBytes = TRUE)]
         l <- grep("src/modules/internet/(soc|Rsock).c:", l, value = TRUE, invert = TRUE)
         ## From robustbase
         l <- grep("(## Fortran runtime error:)", l, value = TRUE, invert = TRUE)
@@ -28,6 +30,7 @@ for(d in dirs) {
     if(length(keep)) {
         cat(".")
         dd <- file.path("..", dest, base)
+#print(base)
         unlink(dd, TRUE)
         dir.create(dd)
         file.copy("00check.log", dd, overwrite = TRUE, copy.date = TRUE)
