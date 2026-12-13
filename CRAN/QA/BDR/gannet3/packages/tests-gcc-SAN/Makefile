@@ -71,7 +71,7 @@ all:
 	@make unpack
 	@./RunScript
 	@make unpack1
-	@./RunScript 14
+	@./RunScript 25
 	@make process
 
 check: $(OUTS)
