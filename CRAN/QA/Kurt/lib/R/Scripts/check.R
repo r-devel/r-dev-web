@@ -207,21 +207,26 @@ check_issue_kinds_db <- local({
              c("clang-UBSAN",
                "Tests of memory access errors using Undefined Behavior Sanitizer",
                "https://www.stats.ox.ac.uk/pub/bdr/memtests/README.txt"),
-             ## c("clang14",
-             ##   "Check logs for packages with compilation warnings wich clang 14.0.0",
-             ##   "https://www.stats.ox.ac.uk/pub/bdr/clang14/README.txt"),
-             ## c("clang15",
-             ##   "Checks with clang 15.0.0",
-             ##   "https://www.stats.ox.ac.uk/pub/bdr/clang15/README.txt"),
-             ## c("clang16",
-             ##   "Checks with Clang 16.0.0",
-             ##   "https://www.stats.ox.ac.uk/pub/bdr/clang16/README.txt"),
-             ## c("clang17",
-             ##   "Checks with LLVM pre-17.0.0",
-             ##   "https://www.stats.ox.ac.uk/pub/bdr/clang17/README.txt"),
-             ## c("clang18",
-             ##   "Checks with LLVM pre-18.0.0",
-             ##   "https://www.stats.ox.ac.uk/pub/bdr/clang18/README.txt"),
+             ## No longer in use:
+             c("clang14",
+               "Check logs for packages with compilation warnings wich clang 14.0.0",
+               "https://www.stats.ox.ac.uk/pub/bdr/clang14/README.txt"),
+             ## No longer in use:
+             c("clang15",
+               "Checks with clang 15.0.0",
+               "https://www.stats.ox.ac.uk/pub/bdr/clang15/README.txt"),
+             ## No longer in use:
+             c("clang16",
+               "Checks with Clang 16.0.0",
+               "https://www.stats.ox.ac.uk/pub/bdr/clang16/README.txt"),
+             ## No longer in use:
+             c("clang17",
+               "Checks with LLVM pre-17.0.0",
+               "https://www.stats.ox.ac.uk/pub/bdr/clang17/README.txt"),
+             ## No longer in use:
+             c("clang18",
+               "Checks with LLVM pre-18.0.0",
+               "https://www.stats.ox.ac.uk/pub/bdr/clang18/README.txt"),
              c("clang23",
                "Checks with LLVM 23.1.0",
                "https://www.stats.ox.ac.uk/pub/bdr/clang23/README.txt"),
@@ -234,21 +239,25 @@ check_issue_kinds_db <- local({
              c("gcc-UBSAN",
                "Tests of memory access errors using Undefined Behavior Sanitizer",
                "https://www.stats.ox.ac.uk/pub/bdr/memtests/README.txt"),
-             ## c("gcc11",
-             ##   "Checks with GCC trunk aka 11.0",
-             ##   "https://www.stats.ox.ac.uk/pub/bdr/gcc11/README.txt"),
-             ## c("gcc12",
-             ##   "Installation issues with fedora-gcc but not fedora-clang",
-             ##   "https://www.stats.ox.ac.uk/pub/bdr/gcc12/README.txt"),
-             ## c("gcc13",
-             ##   "Checks with GCC trunk aka 13.0",
-             ##   "https://www.stats.ox.ac.uk/pub/bdr/gcc13/README.txt"),
+             ## No longer in use:             
+             c("gcc11",
+               "Checks with GCC trunk aka 11.0",
+               "https://www.stats.ox.ac.uk/pub/bdr/gcc11/README.txt"),
+             ## No longer in use:
+             c("gcc12",
+               "Installation issues with fedora-gcc but not fedora-clang",
+               "https://www.stats.ox.ac.uk/pub/bdr/gcc12/README.txt"),
+             ## No longer in use:
+             c("gcc13",
+               "Checks with GCC trunk aka 13.0",
+               "https://www.stats.ox.ac.uk/pub/bdr/gcc13/README.txt"),
              c("gcc",
                "Installation issues with fedora-gcc but not fedora-clang",
                "https://www.stats.ox.ac.uk/pub/bdr/gcc/README.txt"),
-             ## c("gcc15",
-             ##   "Installation checks with a snapshot of GCC pre-15",
-             ##   "https://www.stats.ox.ac.uk/pub/bdr/gcc15/README.txt"),
+             ## No longer in use:             
+             c("gcc15",
+               "Installation checks with a snapshot of GCC pre-15",
+               "https://www.stats.ox.ac.uk/pub/bdr/gcc15/README.txt"),
              c("noLD",
                "Tests without long double",
                "https://www.stats.ox.ac.uk/pub/bdr/noLD/README.txt"),
@@ -270,7 +279,7 @@ check_issue_kinds_db <- local({
              c("0len",
                "Tests for zero-length access segfaults",
                "https://www.stats.ox.ac.uk/pub/bdr/0len/README.txt"),
-             ## TK
+             ## TK:
              c("rchk",
                "Checks of native code (C/C++) based on static code analysis",
                "https://raw.githubusercontent.com/kalibera/cran-checks/master/rchk/README.txt"),
@@ -280,6 +289,7 @@ check_issue_kinds_db <- local({
              c("rlibro",
                "Checks with read-only user library",
                "https://raw.githubusercontent.com/kalibera/cran-checks/master/rlibro/README.txt"),
+             ## SM:
              c("musl",
                "Installation checks with musl-based Alpine Linux",
                "https://github.com/bastistician/Rcheck/blob/results/musl/README.txt"),
@@ -620,7 +630,7 @@ function(dir =
               "check_duration", "flags")
         timings <- list2DF(list(Package = chkinfo$Package,
                                 T_total = chkinfo$check_duration))
-        return(add_install_timings_from_check_logs(timings, dir))        
+        return(add_install_timings_from_check_logs(timings, dir, TRUE))
     }
     else if(file.exists(tfile <- file.path(dir, "timings.csv"))) {
         return(read.csv(tfile))
@@ -687,7 +697,7 @@ function(tfile)
 }
 
 get_install_timings_from_check_logs <- 
-function(dir)
+function(dir, elapsed = FALSE)
 {
     one <- function(f) {
         s <- readLines(f, warn = FALSE, encoding = "bytes")
@@ -696,7 +706,7 @@ function(dir)
         if(!length(s))
             return(NA_real_)
         t <- sub(p, "\\1", s)
-        t <- sub("/.*", "", t)
+        t <- sub(if(elapsed) ".*/" else "/.*", "", t)
         n <- nchar(t)
         u <- substring(t, n, n)
         t <- as.numeric(substring(t, 1L, n - 1L))
@@ -711,9 +721,9 @@ function(dir)
 }
 
 add_install_timings_from_check_logs <-
-function(timings, dir) 
+function(timings, dir, elapsed = FALSE) 
 {
-    itimes <- get_install_timings_from_check_logs(dir)
+    itimes <- get_install_timings_from_check_logs(dir, elapsed)
     itimes <- itimes[match(timings$Package, names(itimes))]
     names(itimes) <- NULL
     ctimes <- timings$T_total - itimes

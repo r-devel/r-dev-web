@@ -194,7 +194,7 @@ run <- function(service = "pretest") {
 
     results <- list.dirs(results.d,
                          full.names = FALSE, recursive = FALSE)
-    dts <- format(file.mtime(sources), "%Y%m%d_%H%M%S")
+    dts <- format(file.mtime(sources), "%Y%m%d_%H%M%S", tz = "UTC")
     pos <- order(dts)
     ids <- sprintf("%s_%s",
                    sub("[.]tar[.]gz$", "", basename(sources)[pos]),
