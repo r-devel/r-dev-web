@@ -1,5 +1,5 @@
-Check results using R-devel on an arm64 Mac running macOS 27.2.1
-'Golden Gate' with Xcode/CLT 27.3 RC (hence Apple clang 21) and the
+Check results using R-devel on an arm64 Mac running macOS 27.
+'Golden Gate' with Xcode/CLT 27.£ (hence Apple clang 21) and the
 build of gfortran (a fork of 14.2) from
 https://github.com/R-macos/gcc-14-branch/releases
 
@@ -112,7 +112,7 @@ this may differ from the CRAN checks:
   Version 17.0.0 ported some changes from LLVM clang 20, including
     accepting -std=gnu23.
 - External software is (mainly) kept up-to-date -- see above.
-    This includes Java 25 and cmake, currently 4.4.5 (a default
+    This includes Java 25 and cmake, currently 4.5.1 (a default
     install, so not on the path).
     OpenMPI is installed for Rmpi, bigGP, npRmpi, pbdMPI and pbdSLAP,
     currently 5.0.11.
