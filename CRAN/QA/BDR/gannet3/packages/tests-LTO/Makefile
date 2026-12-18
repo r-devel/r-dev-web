@@ -1,4 +1,4 @@
-RDEV=Rdev
+RDEV=~/R/LTO/bin/R
 R_OPTS = --use-LTO
 RLIBS=~/R/test-dev:~/R/test-BioCdata
 
