@@ -1,6 +1,6 @@
 RDEV=~/R/R-devel-vg/bin/R
 R_OPTS=--check-subdirs=yes-maybe --use-valgrind --extra-arch --no-stop-on-test-error
-RLIBS=~/R/R-devel/site-library::~/R/test-BioCdata
+RLIBS=~/R/test-dev:~/R/test-BioCdata
 
 .PHONY: all check clean veryclean unpack
 
