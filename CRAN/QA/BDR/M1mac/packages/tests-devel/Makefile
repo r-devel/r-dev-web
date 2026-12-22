@@ -1,7 +1,6 @@
 .PHONY: clean check backup summary timing veryclean unpack
 
-RDEV=Rdev
-#RDEV = ~/R/test/bin/R
+RDEV = Rdev
 R_OPTS = --check-subdirs=yes-maybe --no-stop-on-test-error
 RLIBS = ~/R/Library
 

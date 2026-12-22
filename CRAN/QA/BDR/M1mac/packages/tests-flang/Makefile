@@ -2,7 +2,7 @@
 
 RDEV=~/R/flang/bin/R
 R_OPTS = --check-subdirs=yes-maybe --no-stop-on-test-error
-RLIBS = ~/R/Lib-flang
+RLIBS = ~/R/Lib-flang:~/R/Library
 
 include ../Makefile.common
 include ../Makefile.parallel
@@ -24,10 +24,10 @@ all:
 check: $(OUTS)
 
 backup:
-	@mkdir -p ../tests-flang-keep
-	@cp -p Makefile RunScript unpack.R ../tests-flang-keep
-	@cp -p *.log ../tests-flang-keep
-	@cp -p *.out ../tests-flang-keep
+	@mkdir -p ../tests-devel-keep
+	@cp -p Makefile RunScript unpack.R ../tests-devel-keep
+	@cp -p *.log ../tests-devel-keep
+	@cp -p *.out ../tests-devel-keep
 
 timing:
 	@/Users/ripley/R/R-devel/bin/Rscript ../check_times.R

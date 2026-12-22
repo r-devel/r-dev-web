@@ -4,7 +4,7 @@ dirs <- dir(pattern = "[.]Rcheck$", include.dirs = TRUE)
 for(d in dirs) {
     base <- sub("[.]Rcheck$", "", d)
     ## zarr has many unreadable files, next two have "AddressSanitizer"
-    if(base %in% c("zarr", "PSPManalysis", "ggRandomForests", "parallelpam", "bage")) next
+    if(base %in% c("zarr", "PSPManalysis", "ggRandomForests", "parallelpam", "bage", "spatPomp")) next
     old <- getwd(); setwd(d)
     patt <-"(00check.log|00install.out|[.]Ex.Rout$|build_vignettes.log|tests)"
     files <-list.files(full.names  = TRUE, recursive =  TRUE, no. = TRUE)
